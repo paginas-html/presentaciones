@@ -55,15 +55,20 @@ p{margin:0}
 [data-x]{transition:opacity .3s}
 .off{opacity:0}
 /* equation stack */
-.stk{--fs:max(18px,calc(var(--u)*4));position:relative;display:grid;grid-template-columns:repeat(3,max-content);justify-content:safe center;align-content:start;row-gap:.3em;padding:.35em .2em;font:400 var(--fs)/1.25 "STIX Two Text",Georgia,serif}
+.stk{--fs:max(18px,calc(var(--u)*4));position:relative;display:grid;grid-template-columns:repeat(4,max-content);justify-content:safe center;align-content:start;row-gap:.3em;padding:.35em .2em;font:400 var(--fs)/1.25 "STIX Two Text",Georgia,serif}
 .stk.lg{--fs:max(19px,calc(var(--u)*3.2))}
 .g3 .stk{--fs:max(15px,calc(var(--u)*1.85))}
 #s9{--fs:max(17px,calc(var(--u)*2.45))}
 .card .stk{--fs:max(16px,calc(var(--u)*2.8))}
 .c{display:flex;align-items:center;white-space:nowrap;transition:opacity .5s}
-.cL{justify-content:flex-end}
-.cE{padding:0 .35em}
-.c.old{opacity:.38}
+.cL{justify-content:flex-end;grid-column:2}
+.cE{grid-column:3}
+.cR{grid-column:4}
+.ptr{grid-column:1;grid-row:1;align-self:center;width:.62em;height:.62em;margin-right:.4em;color:var(--mv);opacity:0;transition:opacity .3s}
+.ptr svg{display:block;width:100%;height:100%}
+.ptr.vis{opacity:1}
+.stk.inact .ptr{opacity:0}
+.cE{padding:0 .35em;grid-column:3}
 .c.fut{visibility:hidden}
 .t{display:inline-block;position:relative}
 .t i{font-style:italic}
@@ -196,9 +201,10 @@ p{margin:0}
 .tog{font:500 16px Lexend,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .tog:hover{border-color:var(--ink)}
 .tog:focus-visible{outline:3px solid var(--both);outline-offset:2px}
-.elist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.6);counter-reset:e}
-.elist li{counter-increment:e;background:var(--panel);border-radius:14px;padding:1em 1.1em;display:flex;flex-direction:column;gap:.6em;font-size:max(18px,calc(var(--u)*2.6))}
-.elist li::before{content:counter(e) ".";font:600 .6em Lexend,sans-serif;color:var(--mute)}
+.elist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;gap:calc(var(--u)*1.3);counter-reset:e;flex:1;align-content:center}
+.elist li{counter-increment:e;background:var(--panel);border-radius:14px;padding:.55em .9em;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.6em;row-gap:.2em;align-items:center;font-size:max(16px,calc(var(--u)*1.95))}
+.elist li .ans{grid-column:2}
+.elist li::before{content:counter(e) ".";font:600 .62em Lexend,sans-serif;color:var(--mute);align-self:center}
 .ans{display:none;color:var(--ok);font-weight:600}
 .show .ans{display:block}
 .plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.6);align-items:start}
@@ -237,7 +243,7 @@ p{margin:0}
 .ip li button::before{content:counter(i);display:inline-block;width:2em;color:var(--mute)}
 .idx button:hover,.ip li.c button{background:var(--panel)}
 #bX{width:auto;background:var(--panel)}
-@media(max-width:1100px){.g4,.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.elist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.g4,.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.elist{grid-template-columns:repeat(2,minmax(0,1fr))}.elist .eqs{white-space:normal}}
 @media(max-width:820px){.g2,.g3,.ex,.gg,.cover,.plist{grid-template-columns:minmax(0,1fr)}.bd{align-items:start}}
 @media(max-width:600px){:root{--u:min(1.7vw,1.8vh)}.bd{align-content:start}.g4,.sum,.elist{grid-template-columns:minmax(0,1fr)}.sl{gap:16px;padding-top:18px}.cnt{display:none}#bR span{display:none}}
 </style>
@@ -475,6 +481,9 @@ p{margin:0}
     <li><span class="eqx" data-e="{ 2 / 3 } x -7 = x -5"></span><span class="ans eqx" data-e="x = -6"></span></li>
     <li><span class="eqx" data-e="{ 3 / 2 } x +5 = { 2 / 3 } x +10"></span><span class="ans eqx" data-e="x = 6"></span></li>
     <li><span class="eqx" data-e="a -(3a +5) = 2(a -2)"></span><span class="ans eqx" data-e="a = { -1 / 4 }"></span></li>
+    <li><span class="eqx" data-e="{ 3 / 4 } x -2 = { 1 / 2 } x +1"></span><span class="ans eqx" data-e="x = 12"></span></li>
+    <li><span class="eqx" data-e="3(x -2) -(x +4) = 2(x -1) +x"></span><span class="ans eqx" data-e="x = -8"></span></li>
+    <li><span class="eqx" data-e="6( { 2 / 3 } x -1) -2(x + { 1 / 2 } ) = 3( { 1 / 3 } x +2)"></span><span class="ans eqx" data-e="x = 13"></span></li>
   </ol>
 </section>
 
@@ -564,16 +573,26 @@ const eqH=spec=>{const p=parse(spec);return `<span class="eqs">${sideH(p.L)}${p.
 
 /* --- stack of equation lines; each new line is born from a previous one --- */
 function Stack(el,lines,opt={}){
-  el.classList.add('stk');
+  el.classList.add('stk');el.innerHTML='';
+  let ptr=null;if(!opt.noarrow){ptr=document.createElement('span');ptr.className='ptr';ptr.setAttribute('aria-hidden','true');
+    ptr.innerHTML='<svg viewBox="0 0 10 10"><path d="M1 1.2 9 5 1 8.8z" fill="currentColor"/></svg>';el.appendChild(ptr)}
   const L=lines.map(l=>typeof l==='string'?{s:l}:l);L.forEach(l=>l.p=parse(l.s));
   let shown=-1;
   const sideOf=n=>{const c=n.closest('.c');return !c?'E':c.classList.contains('cL')?'L':c.classList.contains('cR')?'R':'E'};
   function build(n){
-    el.innerHTML=L.map((l,i)=>{
-      const keep=i===n-2&&l.s.includes('!r')&&L[n-1]&&L[n-1].cls==='ok';const a=` data-l="${i}"`,cl=(i>=n?' fut':i<n-1&&!keep&&!opt.nodim?' old':'')+(l.cls?' '+l.cls:'');
+    qa(':scope>.c',el).forEach(c=>c.remove());
+    el.insertAdjacentHTML('beforeend',L.map((l,i)=>{
+      const a=` data-l="${i}" style="grid-row:${i+1}"`,cl=(i>=n?' fut':'')+(l.cls?' '+l.cls:'');
       const mk=l.cls==='err'?'<span class="mk">✗</span>':l.cls==='ok'?'<span class="mk">✓</span>':'';
       return `<div class="c cL${cl}"${a}>${sideH(l.p.L)}</div><div class="c cE${cl}"${a}>${l.p.eq?tokEl({tx:'=',k:'=',c:'',s:l.p.eq.s},false):''}</div><div class="c cR${cl}"${a}>${sideH(l.p.R)}${mk}</div>`;
-    }).join('');
+    }).join(''));
+  }
+  function point(n,a){
+    if(!ptr)return;
+    if(n<1){ptr.classList.remove('vis');return}
+    const was=a&&!reduce&&ptr.classList.contains('vis')?ptr.getBoundingClientRect().top:null;
+    ptr.style.gridRow=n;ptr.classList.add('vis');
+    if(was!==null){const dy=was-ptr.getBoundingClientRect().top;if(Math.abs(dy)>1)ptr.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:550,easing:EASE})}
   }
   function fly(s,t,box){
     const sr=s.getBoundingClientRect(),tr=t.getBoundingClientRect(),cs=getComputedStyle(s);
@@ -587,7 +606,6 @@ function Stack(el,lines,opt={}){
     if(reduce)return;
     const l=L[i],froms=Array.isArray(l.from)?l.from:[l.from??i-1];
     const tg=qa(`[data-l="${i}"] .t, [data-l="${i}"] .mk`,el);
-    qa(`.c.old[data-l="${i-1}"]`,el).forEach(c=>c.animate([{opacity:1},{opacity:.38}],{duration:600,easing:'ease'}));
     const fade=(t,d)=>t.animate([{opacity:0,transform:'translateY(-.3em) scale(.85)'},{opacity:1,transform:'none'}],{duration:500,delay:d,easing:'ease-out',fill:'backwards'});
     if(froms.length===1&&froms[0]<0){tg.forEach((t,j)=>fade(t,j*60));return}
     const src=new Map();
@@ -614,7 +632,7 @@ function Stack(el,lines,opt={}){
     });
     late.forEach((t,j)=>fade(t,550+j*70));
   }
-  return{set(n,a){if(n===shown)return;const prev=shown;build(n);shown=n;if(a&&n===prev+1&&n>0)anim(n-1)},lines:L};
+  return{set(n,a){if(n===shown)return;const prev=shown;build(n);point(n,a);shown=n;if(a&&n===prev+1&&n>0)anim(n-1)},act(on){el.classList.toggle('inact',!on)},lines:L};
 }
 
 /* --- balance with x boxes and unit blocks --- */
@@ -900,7 +918,7 @@ const cfg=[
     {e:6,note:'El 4 pasa dividiendo.'},
     {e:7,note:`${vx} = 10: el ancho mide 10 cm.`},
     {note:'El largo mide 10 + 6 = 16 cm. Comprobamos con el perímetro.'}]},
-/*P2*/ {c:{a:()=>Stack(q('#p2a'),[{s:'y@y1 = 2@a x@b',from:-1},{s:'2@c y@y2 +3@d x@e = 1050@n',from:-1}],{nodim:true}),
+/*P2*/ {c:{a:()=>Stack(q('#p2a'),[{s:'y@y1 = 2@a x@b',from:-1},{s:'2@c y@y2 +3@d x@e = 1050@n',from:-1}],{noarrow:true}),
          b:()=>Stack(q('#p2b'),[{s:'2@c (@p1 2@a!n x@b!n )@p2 +3@d x@e = 1050@n',from:['#p2a:1','#p2a:0']},'4@f<c,a x@b +3@d x@e = 1050@n','7@g<f,d x@h<b,e = 1050@n','x@h = { 1050@n / 7@g!m }','x@h = 150@s<n,g!r',{s:'y@y1 = 2@a (150)@s',from:[4,'#p2a:0']},'y@y1 = 300@t<a,s!r'])},
   plan:[{a:0,b:0,note:'Lee el problema. Aquí hay dos cosas que no sabemos.'},
     {note:'A cada incógnita le damos su letra.'},
@@ -951,6 +969,8 @@ function apply(i,s,a){
   const o=C[i];STEP=s;const v={};
   for(let k=0;k<=s;k++)Object.assign(v,o.plan[k]);
   for(const k in o.c)if(k in v)o.c[k].set(v[k],a);
+  let act=null;for(let k=0;k<=s;k++){const ks=Object.keys(o.plan[k]||{}).filter(x=>o.c[x]&&o.c[x].act);if(ks.length)act=ks}
+  for(const k in o.c)if(o.c[k].act)o.c[k].act(!act||act.includes(k));
   qa('[data-s]',o.el).forEach(n=>{const x=+n.dataset.s;n.classList.toggle('on',x<=s);n.classList.toggle('cur',x===s)});
   qa('[data-h]',o.el).forEach(n=>{const x=+n.dataset.h;n.classList.toggle('hl',x<=s);n.classList.toggle('cur',x===s)});
   qa('[data-x]',o.el).forEach(n=>n.classList.toggle('off',+n.dataset.x<=s));
