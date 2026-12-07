@@ -149,6 +149,18 @@ p{margin:0}
 .pb .card{gap:calc(var(--u)*1.1)}
 #p2a{--fs:max(16px,calc(var(--u)*2.3))}
 .pb .stk{--fs:max(17px,calc(var(--u)*2.45))}
+.shop{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:.2em .45em;font-size:max(12px,calc(var(--u)*1.6));padding:.3em 0}
+.it{display:flex;flex-direction:column;align-items:center;gap:.2em}
+.it .ic{width:3em;height:3em}
+.lab{font:400 1.5em/1.2 "STIX Two Text",Georgia,serif;white-space:nowrap;min-height:1.2em}
+.lab.tot{font-size:1.9em}
+.it.tt{align-self:center;padding-bottom:.4em}
+.o2{font:400 1.8em/1 "STIX Two Text",Georgia,serif;align-self:center;padding-bottom:.4em}
+.plist4{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.4);flex:1;align-content:center;font-size:var(--ef,max(16px,calc(var(--u)*2.2)));line-height:1.4}
+.plist4 li{background:var(--panel);border-radius:14px;padding:.75em 1em;display:flex;flex-direction:column;gap:.35em}
+.plist4 li b{font:600 .7em Lexend,sans-serif;color:var(--mute)}
+.plist4 .ans{display:none;color:var(--ok);font-weight:600}
+.show .plist4 .ans{display:block}
 .rect{position:relative;height:6em;margin:.3em 5.4em 2em .2em;font-size:max(14px,calc(var(--u)*1.7))}
 .rb{position:absolute;inset:0;border:.15em solid var(--ink);border-radius:4px;background:color-mix(in srgb,var(--both) 10%,transparent)}
 .rl{position:absolute;font:400 1.55em/1.2 "STIX Two Text",Georgia,serif;white-space:nowrap}
@@ -244,7 +256,7 @@ p{margin:0}
 .idx button:hover,.ip li.c button{background:var(--panel)}
 #bX{width:auto;background:var(--panel)}
 @media(max-width:1100px){.g4,.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.elist{grid-template-columns:repeat(2,minmax(0,1fr))}.elist .eqs{white-space:normal}}
-@media(max-width:820px){.g2,.g3,.ex,.gg,.cover,.plist{grid-template-columns:minmax(0,1fr)}.bd{align-items:start}}
+@media(max-width:820px){.g2,.g3,.ex,.gg,.cover,.plist,.plist4{grid-template-columns:minmax(0,1fr)}.bd{align-items:start}}
 @media(max-width:600px){:root{--u:min(1.7vw,1.8vh)}.bd{align-content:start}.g4,.sum,.elist{grid-template-columns:minmax(0,1fr)}.sl{gap:16px;padding-top:18px}.cnt{display:none}#bR span{display:none}}
 </style>
 </head>
@@ -252,6 +264,8 @@ p{margin:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ic-a" viewBox="0 0 48 48"><path d="M24 15c-4-3-12-3-15 3-4 8 0 21 7 24 3 1.5 5 0 8-1 3 1 5 2.5 8 1 7-3 11-16 7-24-3-6-11-6-15-3z" fill="#e23a3f"/><path d="M24 15c-4-3-12-3-15 3-4 8 0 21 7 24 3 1.5 5 0 8-1z" fill="#c42a30"/><ellipse cx="14" cy="23" rx="2.6" ry="5" fill="#fff" opacity=".35"/><path d="M24 15c0-4 1-7 3-9" stroke="#6b4423" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M26.5 9.5c4-5 10-5.5 13.5-3.5-3 5.5-9.5 6.5-13.5 3.5z" fill="#3c9e4b"/></symbol>
 <symbol id="ic-p" viewBox="0 0 48 48"><path d="M24 11c-4.5 0-6.5 4-6.5 9 0 3-1.2 5-4.2 9-4.5 6.5-1.8 14 10.7 14s15.2-7.5 10.7-14c-3-4-4.2-6-4.2-9 0-5-2-9-6.5-9z" fill="#b8d23d"/><path d="M24 11c-4.5 0-6.5 4-6.5 9 0 3-1.2 5-4.2 9-4.5 6.5-1.8 14 10.7 14z" fill="#9dbb2c"/><ellipse cx="17.5" cy="31" rx="2.4" ry="4.5" fill="#fff" opacity=".35"/><path d="M24 11c0-3 .6-5.5 2-7.5" stroke="#6b4423" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M25.5 7c3.5-3.5 8.5-3.5 11-1.8-2.8 4.3-8 4.8-11 1.8z" fill="#3c9e4b"/></symbol>
+<symbol id="ic-n" viewBox="0 0 48 48"><rect x="11" y="5" width="29" height="39" rx="3" fill="#2f6fd6"/><rect x="11" y="5" width="7" height="39" rx="2" fill="#2458ad"/><rect x="22" y="13" width="13" height="7" rx="1.5" fill="#fff" opacity=".85"/><g fill="none" stroke="#c9d0dc" stroke-width="2"><path d="M8 10h6M8 17h6M8 24h6M8 31h6M8 38h6"/></g></symbol>
+<symbol id="ic-w" viewBox="0 0 48 48"><g transform="rotate(35 24 24)"><rect x="20.5" y="3" width="7" height="31" rx="2.5" fill="#e3a72f"/><rect x="20.5" y="3" width="7" height="8" rx="2.5" fill="#c9403f"/><rect x="26" y="6" width="2" height="14" rx="1" fill="#9a9a9a"/><path d="M20.5 34h7L24 43z" fill="#f2d7a1"/><path d="M22.8 39.5h2.4L24 43z" fill="#2b2b2b"/></g></symbol>
 <symbol id="ic-c" viewBox="0 0 48 48"><path d="M15 31C17 21 21 13 27 7M33 33c-.5-9-2.5-17-6-26" stroke="#4d7c2a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M27 7c4-3 9-2.5 11 0-3.5 3.5-8 3.5-11 0z" fill="#3c9e4b"/><circle cx="14.5" cy="36" r="8" fill="#c8182b"/><circle cx="33.5" cy="37" r="8" fill="#b0101f"/><ellipse cx="11.5" cy="34" rx="2" ry="3" fill="#fff" opacity=".4"/><ellipse cx="30.5" cy="35" rx="2" ry="3" fill="#fff" opacity=".4"/></symbol>
 </defs></svg>
 
@@ -442,7 +456,36 @@ p{margin:0}
 </section>
 
 <section class="sl" data-t="Problema resuelto 1">
-  <h2>Problema resuelto 1: el rectángulo</h2>
+  <h2>Problema resuelto 1: un número</h2>
+  <p class="phr"><span data-h="1">El triple de un número</span>, <span data-h="2">menos 8</span>, <span data-h="3">es igual a</span> <span data-h="4">ese mismo número</span> <span data-h="5">más 12</span>. ¿Cuál es el número?</p>
+  <div class="bd g2 top"><div id="pn"></div><p class="note"></p></div>
+</section>
+
+<section class="sl" data-t="Problema resuelto 2">
+  <h2>Problema resuelto 2: los cuadernos</h2>
+  <div class="bd g2 pb">
+    <div class="card">
+      <p class="ptxt">Ana compró 3 cuadernos del mismo precio y una pluma de $15. En total pagó $120. ¿Cuánto costó cada cuaderno?</p>
+      <div class="shop">
+        <div class="it" data-s="1"><svg class="ic" role="img" aria-label="cuaderno"><use href="#ic-n"/></svg><span class="lab"><span class="slot"><span data-x="4">?</span><span class="v" data-s="4" data-x="10">x</span><span class="res" data-s="10">$35</span></span></span></div>
+        <span class="o2" data-s="1">+</span>
+        <div class="it" data-s="1"><svg class="ic" role="img" aria-label="cuaderno"><use href="#ic-n"/></svg><span class="lab"><span class="slot"><span data-x="4">?</span><span class="v" data-s="4" data-x="10">x</span><span class="res" data-s="10">$35</span></span></span></div>
+        <span class="o2" data-s="1">+</span>
+        <div class="it" data-s="1"><svg class="ic" role="img" aria-label="cuaderno"><use href="#ic-n"/></svg><span class="lab"><span class="slot"><span data-x="4">?</span><span class="v" data-s="4" data-x="10">x</span><span class="res" data-s="10">$35</span></span></span></div>
+        <span class="o2" data-s="2">+</span>
+        <div class="it" data-s="2"><svg class="ic" role="img" aria-label="pluma"><use href="#ic-w"/></svg><span class="lab">$15</span></div>
+        <span class="o2" data-s="3">=</span>
+        <div class="it tt" data-s="3"><span class="lab tot">$120</span></div>
+      </div>
+      <p class="pans" data-s="10">Cada cuaderno costó $35.<br>Comprobación: 3(35) + 15 = 105 + 15 = 120 ✓</p>
+    </div>
+    <div id="pc"></div>
+  </div>
+  <p class="note"></p>
+</section>
+
+<section class="sl" data-t="Problema resuelto 3">
+  <h2>Problema resuelto 3: el rectángulo</h2>
   <div class="bd g2 pb">
     <div class="card">
       <p class="ptxt">El largo de un rectángulo mide 6 cm más que su ancho. Si su perímetro es de 52 cm, ¿cuánto mide cada lado?</p>
@@ -457,8 +500,8 @@ p{margin:0}
   <p class="note"></p>
 </section>
 
-<section class="sl" data-t="Problema resuelto 2">
-  <h2>Problema resuelto 2: dos incógnitas</h2>
+<section class="sl" data-t="Problema resuelto 4">
+  <h2>Problema resuelto 4: dos incógnitas</h2>
   <div class="bd g2 pb">
     <div class="card">
       <p class="ptxt">Un pantalón cuesta el doble que una playera. Si 2 pantalones y 3 playeras cuestan $1050, ¿cuánto cuesta cada prenda?</p>
@@ -486,29 +529,34 @@ p{margin:0}
   </ol>
 </section>
 
-<section class="sl" data-t="Práctica: problemas">
-  <h2>Práctica: problemas</h2>
-  <div class="ptop"><p>Primero escribe la ecuación, luego despeja.</p><button class="tog">Mostrar respuestas</button></div>
-  <div class="plist">
-    <div class="card"><h3>Para empezar</h3><ol>
-      <li>El doble de un número más 5 es 35. ¿Cuál es el número? <span class="ans">15</span></li>
-      <li>¿Cuánto mide una cuerda si su tercera parte es 200 cm? <span class="ans">600 cm</span></li>
-      <li>Marta tiene 15 años, que es la tercera parte de la edad de su mamá. ¿Qué edad tiene su mamá? <span class="ans">45 años</span></li>
-      <li>En un bolsillo tengo una cantidad de dinero y en el otro el doble. Si en total tengo $600, ¿cuánto tengo en cada bolsillo? <span class="ans">$200 y $400</span></li>
-    </ol></div>
-    <div class="card"><h3>Un poco más</h3><ol start="5">
-      <li>El cuádruple de un número más su mitad más 9 es −27. ¿Cuál es el número? <span class="ans">−8</span></li>
-      <li>En un salón, el número de mesas es el doble del de sillas más 6. Si hay 36 muebles en total, ¿cuántas mesas y sillas hay? <span class="ans">10 sillas y 26 mesas</span></li>
-      <li>A una fiesta asisten 69 personas. Si hay el doble de mujeres que de hombres, ¿cuántas mujeres asistieron? <span class="ans">46 mujeres</span></li>
-      <li>Las edades de Luis y Pedro suman 53 años. Si Pedro tiene 11 años más que Luis, ¿qué edad tiene cada uno? <span class="ans">Luis 21, Pedro 32</span></li>
-    </ol></div>
-    <div class="card"><h3>Retos</h3><ol start="9">
-      <li>Se han consumido 7/8 de un bidón de aceite. Reponemos 38 L y el bidón queda lleno hasta sus 3/5 partes. ¿Cuál es la capacidad del bidón? <span class="ans">80 L</span></li>
-      <li>Un pastor vende 5/7 de sus ovejas. Después compra 60 y así tiene el doble de las que tenía antes de vender. ¿Cuántas ovejas tenía? <span class="ans">35 ovejas</span></li>
-      <li>Después de caminar 1500 m, me quedan 3/5 del camino para llegar a la escuela. ¿Cuántos metros mide el trayecto? <span class="ans">3750 m</span></li>
-      <li>En una granja hay cerdos y pavos: 35 cabezas y 116 patas en total. ¿Cuántos cerdos y cuántos pavos hay? <span class="ans">23 cerdos y 12 pavos</span></li>
-    </ol></div>
-  </div>
+<section class="sl" data-t="Práctica: problemas 1">
+  <div class="ptop"><h2>Práctica: problemas 1</h2><button class="tog">Mostrar respuestas</button></div>
+  <ol class="plist4">
+    <li><b>1</b><span>La mitad de un número más 9 es igual a 25. ¿Cuál es el número?</span><span class="ans">32</span></li>
+    <li><b>2</b><span>De una cuerda se cortó la tercera parte y todavía quedan 200 cm. ¿Cuánto medía la cuerda?</span><span class="ans">300 cm</span></li>
+    <li><b>3</b><span>Marta tiene 15 años, que es la tercera parte de la edad de su mamá. ¿Qué edad tiene su mamá?</span><span class="ans">45 años</span></li>
+    <li><b>4</b><span>En un bolsillo tengo una cantidad de dinero y en el otro el doble. Si en total tengo $600, ¿cuánto tengo en cada bolsillo?</span><span class="ans">$200 y $400</span></li>
+  </ol>
+</section>
+
+<section class="sl" data-t="Práctica: problemas 2">
+  <div class="ptop"><h2>Práctica: problemas 2</h2><button class="tog">Mostrar respuestas</button></div>
+  <ol class="plist4">
+    <li><b>5</b><span>El cuádruple de un número más su mitad más 9 es −27. ¿Cuál es el número?</span><span class="ans">−8</span></li>
+    <li><b>6</b><span>En un salón, el número de mesas es el doble del de sillas más 6. Si hay 36 muebles en total, ¿cuántas mesas y sillas hay?</span><span class="ans">10 sillas y 26 mesas</span></li>
+    <li><b>7</b><span>A una fiesta asisten 69 personas. Si hay el doble de mujeres que de hombres, ¿cuántas mujeres asistieron?</span><span class="ans">46 mujeres</span></li>
+    <li><b>8</b><span>Las edades de Luis y Pedro suman 53 años. Si Pedro tiene 11 años más que Luis, ¿qué edad tiene cada uno?</span><span class="ans">Luis 21, Pedro 32</span></li>
+  </ol>
+</section>
+
+<section class="sl" data-t="Práctica: problemas 3">
+  <div class="ptop"><h2>Práctica: problemas 3</h2><button class="tog">Mostrar respuestas</button></div>
+  <ol class="plist4">
+    <li><b>9</b><span>Se han consumido 7/8 de un bidón de aceite. Reponemos 38 L y el bidón queda lleno hasta sus 3/5 partes. ¿Cuál es la capacidad del bidón?</span><span class="ans">80 L</span></li>
+    <li><b>10</b><span>Un pastor vende 5/7 de sus ovejas. Después compra 60 y así tiene el doble de las que tenía antes de vender. ¿Cuántas ovejas tenía?</span><span class="ans">35 ovejas</span></li>
+    <li><b>11</b><span>Después de caminar 1500 m, me quedan 3/5 del camino para llegar a la escuela. ¿Cuántos metros mide el trayecto?</span><span class="ans">3750 m</span></li>
+    <li><b>12</b><span>En una granja hay cerdos y pavos: 35 cabezas y 116 patas en total. ¿Cuántos cerdos y cuántos pavos hay?</span><span class="ans">23 cerdos y 12 pavos</span></li>
+  </ol>
 </section>
 
 <section class="sl" data-t="Resumen">
@@ -905,6 +953,29 @@ const cfg=[
     {note:'"más 5" se escribe + 5.'},{note:'"es" se escribe =.'},{note:'Y el resultado: 35. Ya tenemos la ecuación.'},
     {e:2,note:'Ahora despejamos: el +5 pasa restando.'},{e:3,note:'35 − 5 = 30.'},{e:4,note:'El 2 pasa dividiendo.'},
     {e:5,note:'El número es 15. Comprobación: 2(15) + 5 = 35 ✓'}]},
+/*PN*/ {c:{e:()=>{const k=Stack(q('#pn'),['3@c^1 x@a^1 -8@p^2 =^3 x@b^4 +12@n^5','3@c x@a -x@b!m = 12@n +8@p!m','2@d<c,b x@a = 20@r<n,p','x@a = { 20@r / 2@d!m }','x@a = 10@s<r,d!r']);q('#pn').classList.add('lg');return k}},
+  plan:[{e:1,note:'Leemos el enunciado por partes.'},
+    {note:`"Un número" es lo que no sabemos: ${vx}. "El triple" de ese número es 3x.`},
+    {note:'"menos 8" se escribe − 8.'},
+    {note:'"es igual a" se escribe =.'},
+    {note:`"ese mismo número" es otra vez ${vx}.`},
+    {note:`"más 12" se escribe + 12. Ya tenemos la ecuación, con ${vx} en los dos lados.`},
+    {e:2,note:`La ${vx} de la derecha pasa restando y el −8 pasa sumando.`},
+    {e:3,note:'Términos semejantes: 3x − x = 2x y 12 + 8 = 20.'},
+    {e:4,note:'El 2 pasa dividiendo.'},
+    {e:5,note:'El número es 10. Comprobación: 3(10) − 8 = 22 y 10 + 12 = 22 ✓'}]},
+/*PC*/ {c:{e:()=>Stack(q('#pc'),['3@c x@a +15@p = 120@n','3@c x@a = 120@n -15@p!m','3@c x@a = 105@r<n,p','x@a = { 105@r / 3@c!m }','x@a = 35@s<r,c!r'])},
+  plan:[{e:0,note:'Lee el problema. ¿Qué es lo que no sabemos?'},
+    {note:'Ana compró 3 cuadernos del mismo precio.'},
+    {note:'Y también una pluma de $15.'},
+    {note:'Todo junto le costó $120.'},
+    {note:`No sabemos el precio de un cuaderno: le llamamos ${vx}.`},
+    {e:1,note:'3 cuadernos cuestan 3x. Más la pluma de $15, el total es $120.'},
+    {e:2,note:'El +15 pasa restando.'},
+    {e:3,note:'120 − 15 = 105.'},
+    {e:4,note:'El 3 pasa dividiendo.'},
+    {e:5,note:'105 ÷ 3 = 35.'},
+    {note:'Cada cuaderno costó $35. Comprobamos con el total.'}]},
 /*P1*/ {c:{e:()=>Stack(q('#p1'),['2@k x@a +2@m (@p x@b +6@c )@q = 52@n','2@k x@a +2@m x@b +12@r<m,c = 52@n','4@f<k,m x@g<a,b +12@r = 52@n','4@f x@g = 52@n -12@r!m','4@f x@g = 40@s<n,r','x@g = { 40@s / 4@f!m }','x@g = 10@t<s,f!r'])},
   plan:[{e:0,note:'Lee el problema. ¿Qué es lo que no sabemos?'},
     {note:`No sabemos el ancho: le llamamos ${vx}.`},
@@ -933,6 +1004,8 @@ const cfg=[
     {note:'Comprobamos en la segunda ecuación: se cumple.'}]},
 /*17*/ {plan:[{}]},
 /*18*/ {plan:[{}]},
+/*18b*/ {plan:[{}]},
+/*18c*/ {plan:[{}]},
 /*19*/ {c:{b:()=>Bal(q('#b19'),[{L:{x:1,u:2},R:{u:5}}],true),w:()=>Wrap(q('#w19'),true)},plan:[{b:0,w:2}]}
 ];
 
@@ -1013,10 +1086,10 @@ function next(){if(st<C[si].plan.length-1){st++;apply(si,st,true);ui()}else if(s
 function prev(){if(st>0){st--;apply(si,st,false);ui()}else if(si>0)go(si-1,C[si-1].plan.length-1,-1)}
 function fixAll(){C.forEach((o,k)=>{if(k===si){fixNote(o);return}const on=o.el.classList.contains('on');o.el.style.visibility='hidden';o.el.classList.add('on');fixNote(o);if(!on)o.el.classList.remove('on');o.el.style.visibility=''})}
 function fitList(sl){
-  const l=q('.elist',sl);if(!l||!sl.classList.contains('on'))return;
+  const l=q('.elist,.plist4',sl);if(!l||!sl.classList.contains('on'))return;
   const had=sl.classList.contains('show');sl.classList.add('show');
   const ok=()=>sl.scrollHeight<=sl.clientHeight+1&&l.scrollWidth<=l.clientWidth+1;
-  let lo=14,hi=Math.max(20,innerHeight/14);
+  let lo=14,hi=Math.max(20,innerHeight/(l.classList.contains('plist4')?22:14));
   for(let k=0;k<14;k++){const m=(lo+hi)/2;l.style.setProperty('--ef',m+'px');if(ok())lo=m;else hi=m}
   l.style.setProperty('--ef',lo+'px');if(!had)sl.classList.remove('show');
 }
