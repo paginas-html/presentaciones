@@ -161,6 +161,33 @@ p{margin:0}
 .plist4 li b{font:600 .7em Lexend,sans-serif;color:var(--mute)}
 .plist4 .ans{display:none;color:var(--ok);font-weight:600}
 .show .plist4 .ans{display:block}
+/* loop exercise + butterfly */
+.lpb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*3);align-items:start;flex:1}
+#lx{--fs:max(16px,calc(var(--u)*3))}
+.bfc h3{color:var(--mute);font-weight:500}
+.bf{position:relative;display:flex;justify-content:center;padding:.5em .3em 1.5em;font:400 max(20px,calc(var(--u)*3.4))/1.15 "STIX Two Text",Georgia,serif;height:5.4em;align-items:center}
+.bfr{display:flex;align-items:center;gap:.3em;position:relative;z-index:1;transition:opacity .4s}
+.bf.off .bfr,.bf.off .bfl{opacity:0}
+.fq{display:inline-flex;flex-direction:column;align-items:center}
+.fq>.n{display:flex;align-items:flex-end;padding:0 .2em .06em}
+.fq>.d{display:flex;justify-content:center;align-self:stretch;padding:.06em .2em 0;border-top:.06em solid currentColor}
+.fq span{transition:color .3s}
+.bh{transition:opacity .45s}
+.bh:not(.on){opacity:0}
+.bh.gone{opacity:0}
+.fq.res{color:var(--ok);font-weight:600}
+.bo{margin:0 .75em}
+.bo2{margin:0 .3em}
+.bf .slot{justify-items:center;min-width:0}
+.bfr>.bh[data-b="1"]:not(.fq),.bfr>.bh[data-b="5"]:not(.fq),.bfr>.bh[data-b="6"]:not(.fq){margin:0 .15em}
+.dv{font:500 .45em Lexend,sans-serif;color:var(--mute);align-self:flex-end;margin-bottom:.4em}
+.hb{color:var(--both)}
+.hm{color:var(--mv)}
+.bfl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .4s}
+.bfl path{fill:none;stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.bfl path.on{opacity:.9}
+.bfl .lb{stroke:var(--both)}
+.bfl .lm{stroke:var(--mv)}
 .rect{position:relative;height:6em;margin:.3em 5.4em 2em .2em;font-size:max(14px,calc(var(--u)*1.7))}
 .rb{position:absolute;inset:0;border:.15em solid var(--ink);border-radius:4px;background:color-mix(in srgb,var(--both) 10%,transparent)}
 .rl{position:absolute;font:400 1.55em/1.2 "STIX Two Text",Georgia,serif;white-space:nowrap}
@@ -566,6 +593,17 @@ p{margin:0}
     <div class="card"><div class="sv"><span class="math">+5 <span class="arr">→</span> <span class="k-mv">−5</span></span><span class="math">×3 <span class="arr">→</span> <span class="k-mv">÷3</span></span></div><h3>El atajo</h3><p>Cada término pasa al otro lado con la operación contraria.</p></div>
     <div class="card"><div class="sv"><div id="w19"></div></div><h3>El orden</h3><p>Se despeja al revés de como se armó: de afuera hacia adentro.</p></div>
     <div class="card"><div class="sv"><span class="math" style="white-space:nowrap">2(2) + 5 = 9 <span class="yes">✓</span></span></div><h3>Comprueba</h3><p>Sustituye tu resultado en la ecuación original. Si la igualdad se cumple, está bien.</p></div>
+  </div>
+</section>
+
+<section class="sl" data-t="Ejercicio en bucle">
+  <div class="ptop"><h2>Ejercicio completo: paréntesis y fracciones</h2><button class="tog" id="lpp">Pausar</button></div>
+  <div class="lpb">
+    <div id="lx"></div>
+    <div class="side" style="justify-content:flex-start">
+      <div class="card bfc"><h3>Método de la mariposa</h3><div class="bf off" id="bf"></div></div>
+      <p class="note" id="lpn"></p>
+    </div>
   </div>
 </section>
 
@@ -1006,7 +1044,8 @@ const cfg=[
 /*18*/ {plan:[{}]},
 /*18b*/ {plan:[{}]},
 /*18c*/ {plan:[{}]},
-/*19*/ {c:{b:()=>Bal(q('#b19'),[{L:{x:1,u:2},R:{u:5}}],true),w:()=>Wrap(q('#w19'),true)},plan:[{b:0,w:2}]}
+/*19*/ {c:{b:()=>Bal(q('#b19'),[{L:{x:1,u:2},R:{u:5}}],true),w:()=>Wrap(q('#w19'),true)},plan:[{b:0,w:2}]},
+/*loop*/ {plan:[{}]}
 ];
 
 /* static math and fruit icons */
@@ -1026,14 +1065,106 @@ function runGen(src){
   if(si===GI){q('.note',slides[GI])._n=null;fixNote(C[GI]);st=0;apply(si,0,false);ui();fitGen()}
   return true;
 }
-function fitGen(){
-  const g=q('#gx'),sl=slides[GI];if(!sl.classList.contains('on'))return;
-  g.style.removeProperty('--fs');const keep=C[GI].c.e;
+/* --- butterfly method panel --- */
+function Butterfly(el){
+  let op=null,cur=-1;
+  function build(o){
+    op=o;const{a,b,c,d,s}=o,den=b*d,p1=a*d,p2=c*b,num=s==='+'?p1+p2:p1-p2,g=gcd(num,den);op.max=g>1?6:5;
+    const sg=s==='+'?'+':'−',fr=(n,m)=>`<span class="n">${n}</span><span class="d">${m}</span>`;
+    el.innerHTML=`<div class="bfr">
+      <span class="fq"><span class="n"><span data-k="a">${a}</span></span><span class="d"><span data-k="b">${b}</span></span></span>
+      <span class="bo">${sg}</span>
+      <span class="fq"><span class="n"><span data-k="c">${c}</span></span><span class="d"><span data-k="d">${d}</span></span></span>
+      <span class="bh" data-b="1">=</span>
+      <span class="fq bh" data-b="1"><span class="n"><span class="slot"><span class="bh" data-b="2" data-bx="4">${a}·${d}</span><span class="bh" data-b="4">${p1}</span></span><span class="bh bo2" data-b="3">${sg}</span><span class="slot"><span class="bh" data-b="3" data-bx="4">${c}·${b}</span><span class="bh" data-b="4">${p2}</span></span></span><span class="d"><span class="slot"><span class="bh" data-b="1" data-bx="2">${b}·${d}</span><span class="bh" data-b="2">${den}</span></span></span></span>
+      <span class="bh" data-b="5">=</span><span class="fq res bh" data-b="5">${fr(num,den)}</span>
+      ${g>1?`<span class="bh" data-b="6">=</span><span class="fq res bh" data-b="6">${fr(num/g,den/g)}</span><span class="dv bh" data-b="6">÷${g}</span>`:''}
+    </div><svg class="bfl" aria-hidden="true"><path class="lb" data-b="1"/><path class="lm" data-b="2"/><path class="lm" data-b="3"/></svg>`;
+    cur=-1;
+  }
+  function geo(){
+    const box=el.getBoundingClientRect(),P=k=>{const r=q(`[data-k="${k}"]`,el).getBoundingClientRect();return{x:r.left+r.width/2-box.left,y:r.top+r.height/2-box.top,h:r.height}};
+    const A=P('a'),B=P('b'),Cc=P('c'),D=P('d'),r=A.h*.55;
+    const cy=Math.min(A.y,Cc.y)-r*.4,mx=(A.x+Cc.x)/2;
+    const seg=(u,v)=>{const ux=u.x+(u.x<mx?r*.9:-r*.9),vx=v.x+(v.x<mx?r*.9:-r*.9);return `M${ux} ${u.y}Q${mx} ${cy} ${vx} ${v.y-r*.7}`};
+    const ps=qa('.bfl path',el);
+    ps[0].setAttribute('d',`M${B.x} ${B.y+r}Q${(B.x+D.x)/2} ${B.y+r*3.2} ${D.x} ${D.y+r}`);
+    ps[1].setAttribute('d',seg(A,D));ps[2].setAttribute('d',seg(Cc,B));
+  }
+  function set(k,a){
+    if(!op)return;el.classList.toggle('off',k<0);
+    qa('.bh',el).forEach(n=>{const on=k>=+n.dataset.b&&!(n.dataset.bx&&k>=+n.dataset.bx);n.classList.toggle('on',on)});
+    const hl={1:{b:'hb',d:'hb'},2:{a:'hm',d:'hm'},3:{c:'hm',b:'hm'}}[k]||{};
+    ['a','b','c','d'].forEach(x=>{const n=q(`[data-k="${x}"]`,el);n.classList.remove('hb','hm');if(hl[x])n.classList.add(hl[x])});
+    geo();
+    qa('.bfl path',el).forEach(p=>{const on=k>=+p.dataset.b,was=p.classList.contains('on');p.classList.toggle('on',on);
+      if(on&&!was&&a&&!reduce){const L=p.getTotalLength();p.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:700,easing:'ease-out'})}});
+    cur=k;
+  }
+  return{build,set,redraw(){if(op&&cur>=0)geo()}};
+}
+const LOOP_LINES=['{ 3@a / 4@ad } x@x1 -(@p1 { 1@b / 2@bd } +@cs { 1@c / 3@cd } x@x2 )@p2 = { 3@r / 4@rd }',
+  '{ 3@a / 4@ad } x@x1 -@bs<p1!m { 1@b / 2@bd } -@cs!m { 1@c / 3@cd } x@x2 = { 3@r / 4@rd }',
+  '{ 3@a / 4@ad } x@x1 -@cs { 1@c / 3@cd } x@x2 = { 3@r / 4@rd } +@bs!m { 1@b / 2@bd }',
+  '{ 5@k<a,c / 12@kd<ad,cd } x@xx<x1,x2 = { 5@m<r,b / 4@md<rd,bd }',
+  '5@k x@xx = { 5@m / 4@md } *12@kd!m',
+  '5@k x@xx = 15@n<m,md,kd',
+  'x@xx = 3@s<n,k!r'];
+const BFA={a:3,b:4,c:1,d:3,s:'-'},BFB={a:3,b:4,c:1,d:2,s:'+'};
+const TL=[
+  {e:1,n:'Vamos a resolver esta ecuación paso a paso.',t:3200},
+  {e:2,n:'Quitamos el paréntesis: el − de afuera cambia los signos de adentro.',t:3800},
+  {e:3,n:'El −½ pasa sumando. Las <span class="v">x</span> se quedan a la izquierda.',t:3800},
+  {bf:BFA,k:0,n:'Primero resolvemos ¾ − ⅓ con el método de la mariposa.',t:3200},
+  {k:1,n:'Multiplicamos los denominadores: 4 · 3.',t:3000},
+  {k:2,n:'4 · 3 = 12, ese es el denominador. Ahora multiplicamos cruzado: 3 · 3.',t:3600},
+  {k:3,n:'Y el otro cruce: 1 · 4.',t:3000},
+  {k:4,n:'3 · 3 = 9 y 1 · 4 = 4. Como las fracciones se restan, restamos: 9 − 4.',t:3600},
+  {k:5,n:'¾ − ⅓ = 5/12.',t:3200},
+  {bf:BFB,k:0,n:'Ahora sumamos ¾ + ½, también con la mariposa.',t:3200},
+  {k:1,n:'Multiplicamos los denominadores: 4 · 2.',t:2800},
+  {k:2,n:'4 · 2 = 8, ese es el denominador. Cruzado: 3 · 2.',t:3200},
+  {k:3,n:'Y el otro cruce: 1 · 4.',t:2800},
+  {k:4,n:'3 · 2 = 6 y 1 · 4 = 4. Como las fracciones se suman, sumamos: 6 + 4.',t:3600},
+  {k:5,n:'¾ + ½ = 10/8.',t:2800},
+  {k:6,n:'10/8 se simplifica dividiendo entre 2: queda 5/4.',t:3600},
+  {e:4,n:'Escribimos los resultados de las dos mariposas.',t:3600},
+  {e:5,n:'El 12 está dividiendo: pasa multiplicando.',t:3600},
+  {e:6,n:'5/4 · 12 = 60/4 = 15.',t:3400},
+  {e:7,n:'El 5 pasa dividiendo: 15 ÷ 5 = 3.',t:3600},
+  {n:'Comprobación: ¾(3) − (½ + ⅓·3) = 9/4 − 6/4 = ¾ ✓',t:6000}];
+function fitGen(){fitStk(q('#gx'),slides[GI])}
+function fitStk(g,sl){
+  if(!sl.classList.contains('on'))return;
+  g.style.removeProperty('--fs');
   const avail=sl.getBoundingClientRect().bottom-g.getBoundingClientRect().top-parseFloat(getComputedStyle(sl).paddingBottom)-4;
   const fs=parseFloat(getComputedStyle(g).fontSize),h=g.scrollHeight,w=g.scrollWidth/g.clientWidth;
   const k=Math.min(1,avail/h,1/w);if(k<1)g.style.setProperty('--fs',Math.max(12,fs*k*.97)+'px');
 }
 runGen(q('#gi').value);
+const LI=slides.findIndex(x=>x.dataset.t==='Ejercicio en bucle');
+const LS=Stack(q('#lx'),LOOP_LINES),BF=Butterfly(q('#bf')),LN=q('#lpn'),LP=q('#lpp');
+let lpT=null,lpI=0,lpPause=false;
+function lpNote(h,a){LN.innerHTML=h;if(a&&!reduce)LN.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})}
+function lpReset(){LS.set(0,false);BF.build(BFA);BF.set(-1,false);lpNote('',false);lpI=0}
+function lpStep(){
+  clearTimeout(lpT);if(si!==LI||lpPause)return;
+  if(lpI>=TL.length){lpReset();lpT=setTimeout(lpStep,1500);return}
+  const it=TL[lpI++];
+  if(it.bf)BF.build(it.bf);
+  if('e' in it)LS.set(it.e,true);
+  if('k' in it)BF.set(it.k,true);
+  lpNote(it.n,true);lpT=setTimeout(lpStep,it.t);
+}
+function lpFit(){
+  const sl=slides[LI];if(!sl.classList.contains('on'))return;
+  LN.style.minHeight='';let mx=0;const k=LN.innerHTML;
+  for(const it of TL){LN.innerHTML=it.n;mx=Math.max(mx,LN.offsetHeight)}LN.innerHTML=k;LN.style.minHeight=mx+'px';
+  fitStk(q('#lx'),sl);BF.redraw();
+}
+function lpStart(){lpPause=false;LP.textContent='Pausar';lpReset();lpFit();lpT=setTimeout(lpStep,700)}
+function lpStop(){clearTimeout(lpT)}
+LP.addEventListener('click',()=>{lpPause=!lpPause;LP.textContent=lpPause?'Continuar':'Pausar';if(!lpPause)lpStep();else clearTimeout(lpT)});
 q('#gf').addEventListener('submit',e=>{e.preventDefault();if(runGen(q('#gi').value))q('#gi').blur()});
 qa('.pres button').forEach(b=>b.addEventListener('click',()=>{q('#gi').value=b.dataset.eq;runGen(b.dataset.eq)}));
 
@@ -1079,6 +1210,7 @@ function go(i,s=0,dir=0){
   st=Math.max(0,Math.min(s,C[si].plan.length-1));apply(si,st,false);ui();
   if(si===GI)fitGen();
   fitList(nw);
+  if(si===LI)lpStart();else lpStop();
   if(dir&&!reduce&&old!==nw)nw.animate([{opacity:0,transform:`translateX(${dir*32}px)`},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'});
   try{history.replaceState(null,'','#s'+(si+1))}catch(e){}
 }
@@ -1093,7 +1225,7 @@ function fitList(sl){
   for(let k=0;k<14;k++){const m=(lo+hi)/2;l.style.setProperty('--ef',m+'px');if(ok())lo=m;else hi=m}
   l.style.setProperty('--ef',lo+'px');if(!had)sl.classList.remove('show');
 }
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fixAll();if(si===GI)fitGen();fitList(slides[si])},150)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fixAll();if(si===GI)fitGen();fitList(slides[si]);if(si===LI)lpFit()},150)});
 (document.fonts?.ready||Promise.resolve()).then(()=>requestAnimationFrame(()=>{fixAll();fitList(slides[si])}));
 function replay(){if(st>0){apply(si,st-1,false);apply(si,st,true)}}
 function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
