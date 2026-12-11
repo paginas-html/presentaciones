@@ -167,6 +167,7 @@ p{margin:0}
 .bfc h3{color:var(--mute);font-weight:500}
 .bf{position:relative;display:flex;justify-content:center;padding:.5em .3em 1.5em;font:400 max(20px,calc(var(--u)*3.4))/1.15 "STIX Two Text",Georgia,serif;height:5.4em;align-items:center}
 .bfr{display:flex;align-items:center;gap:.3em;position:relative;z-index:1;transition:opacity .4s}
+.bfr>*{flex:none}
 .bf.off .bfr,.bf.off .bfl{opacity:0}
 .fq{display:inline-flex;flex-direction:column;align-items:center}
 .fq>.n{display:flex;align-items:flex-end;padding:0 .2em .06em}
@@ -177,8 +178,13 @@ p{margin:0}
 .bh.gone{opacity:0}
 .fq.res{color:var(--ok);font-weight:600}
 .bo{margin:0 .75em}
-.bo2{margin:0 .3em}
-.bf .slot{justify-items:center;min-width:0}
+.bo2{margin:0 .2em}
+.spd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.spd button{font:500 15px Lexend,sans-serif;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.spd button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spd button:focus-visible{outline:3px solid var(--both);outline-offset:2px}
+.lpc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bf .slot{justify-items:center;min-width:2.3em}
 .bfr>.bh[data-b="1"]:not(.fq),.bfr>.bh[data-b="5"]:not(.fq),.bfr>.bh[data-b="6"]:not(.fq){margin:0 .15em}
 .dv{font:500 .45em Lexend,sans-serif;color:var(--mute);align-self:flex-end;margin-bottom:.4em}
 .hb{color:var(--both)}
@@ -597,7 +603,7 @@ p{margin:0}
 </section>
 
 <section class="sl" data-t="Ejercicio en bucle">
-  <div class="ptop"><h2>Ejercicio completo: paréntesis y fracciones</h2><button class="tog" id="lpp">Pausar</button></div>
+  <div class="ptop"><h2>Ejercicio completo: paréntesis y fracciones</h2><div class="lpc"><div class="spd" role="group" aria-label="Velocidad"><span>Velocidad:</span><button type="button" data-v="2">Muy lenta</button><button type="button" data-v="1.5">Lenta</button><button type="button" data-v="1" aria-pressed="true">Normal</button><button type="button" data-v="0.65">Rápida</button></div><button class="tog" id="lpp">Pausar</button></div></div>
   <div class="lpb">
     <div id="lx"></div>
     <div class="side" style="justify-content:flex-start">
@@ -1076,7 +1082,7 @@ function Butterfly(el){
       <span class="bo">${sg}</span>
       <span class="fq"><span class="n"><span data-k="c">${c}</span></span><span class="d"><span data-k="d">${d}</span></span></span>
       <span class="bh" data-b="1">=</span>
-      <span class="fq bh" data-b="1"><span class="n"><span class="slot"><span class="bh" data-b="2" data-bx="4">${a}·${d}</span><span class="bh" data-b="4">${p1}</span></span><span class="bh bo2" data-b="3">${sg}</span><span class="slot"><span class="bh" data-b="3" data-bx="4">${c}·${b}</span><span class="bh" data-b="4">${p2}</span></span></span><span class="d"><span class="slot"><span class="bh" data-b="1" data-bx="2">${b}·${d}</span><span class="bh" data-b="2">${den}</span></span></span></span>
+      <span class="fq bh" data-b="1"><span class="n"><span class="slot"><span class="bh" data-b="2" data-bx="4">${a} · ${d}</span><span class="bh" data-b="4">${p1}</span></span><span class="bh bo2" data-b="3">${sg}</span><span class="slot"><span class="bh" data-b="3" data-bx="4">${c} · ${b}</span><span class="bh" data-b="4">${p2}</span></span></span><span class="d"><span class="slot"><span class="bh" data-b="1" data-bx="2">${b} · ${d}</span><span class="bh" data-b="2">${den}</span></span></span></span>
       <span class="bh" data-b="5">=</span><span class="fq res bh" data-b="5">${fr(num,den)}</span>
       ${g>1?`<span class="bh" data-b="6">=</span><span class="fq res bh" data-b="6">${fr(num/g,den/g)}</span><span class="dv bh" data-b="6">÷${g}</span>`:''}
     </div><svg class="bfl" aria-hidden="true"><path class="lb" data-b="1"/><path class="lm" data-b="2"/><path class="lm" data-b="3"/></svg>`;
@@ -1101,15 +1107,21 @@ function Butterfly(el){
       if(on&&!was&&a&&!reduce){const L=p.getTotalLength();p.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:700,easing:'ease-out'})}});
     cur=k;
   }
-  return{build,set,redraw(){if(op&&cur>=0)geo()}};
+  function fit(o){
+    const keepOp=op,keepK=cur;el.style.fontSize='';build(o);
+    const r=q('.bfr',el),av=el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)*2,w=r.scrollWidth;
+    if(w>av)el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*av/w*.96+'px';
+    if(keepOp){build(keepOp);set(keepK,false)}
+  }
+  return{build,set,fit,redraw(){if(op&&cur>=0)geo()}};
 }
 const LOOP_LINES=['{ 3@a / 4@ad } x@x1 -(@p1 { 1@b / 2@bd } +@cs { 1@c / 3@cd } x@x2 )@p2 = { 3@r / 4@rd }',
   '{ 3@a / 4@ad } x@x1 -@bs<p1!m { 1@b / 2@bd } -@cs!m { 1@c / 3@cd } x@x2 = { 3@r / 4@rd }',
   '{ 3@a / 4@ad } x@x1 -@cs { 1@c / 3@cd } x@x2 = { 3@r / 4@rd } +@bs!m { 1@b / 2@bd }',
   '{ 5@k<a,c / 12@kd<ad,cd } x@xx<x1,x2 = { 5@m<r,b / 4@md<rd,bd }',
-  '5@k x@xx = { 5@m / 4@md } *12@kd!m',
-  '5@k x@xx = 15@n<m,md,kd',
-  'x@xx = 3@s<n,k!r'];
+  'x@xx = { 5@m *12@kd!m / 4@md *5@k!m }',
+  'x@xx = { 60@n<m,kd / 20@nd<md,k }',
+  'x@xx = 3@s<n,nd!r'];
 const BFA={a:3,b:4,c:1,d:3,s:'-'},BFB={a:3,b:4,c:1,d:2,s:'+'};
 const TL=[
   {e:1,n:'Vamos a resolver esta ecuación paso a paso.',t:3200},
@@ -1129,9 +1141,9 @@ const TL=[
   {k:5,n:'¾ + ½ = 10/8.',t:2800},
   {k:6,n:'10/8 se simplifica dividiendo entre 2: queda 5/4.',t:3600},
   {e:4,n:'Escribimos los resultados de las dos mariposas.',t:3600},
-  {e:5,n:'El 12 está dividiendo: pasa multiplicando.',t:3600},
-  {e:6,n:'5/4 · 12 = 60/4 = 15.',t:3400},
-  {e:7,n:'El 5 pasa dividiendo: 15 ÷ 5 = 3.',t:3600},
+  {e:5,n:'Pasamos los dos al mismo tiempo: el 12 está dividiendo y pasa multiplicando (arriba); el 5 está multiplicando y pasa dividiendo (abajo).',t:5200},
+  {e:6,n:'Multiplicamos: 5 · 12 = 60 arriba y 4 · 5 = 20 abajo.',t:3600},
+  {e:7,n:'60 ÷ 20 = 3.',t:3600},
   {n:'Comprobación: ¾(3) − (½ + ⅓·3) = 9/4 − 6/4 = ¾ ✓',t:6000}];
 function fitGen(){fitStk(q('#gx'),slides[GI])}
 function fitStk(g,sl){
@@ -1144,23 +1156,27 @@ function fitStk(g,sl){
 runGen(q('#gi').value);
 const LI=slides.findIndex(x=>x.dataset.t==='Ejercicio en bucle');
 const LS=Stack(q('#lx'),LOOP_LINES),BF=Butterfly(q('#bf')),LN=q('#lpn'),LP=q('#lpp');
-let lpT=null,lpI=0,lpPause=false;
+let lpT=null,lpI=0,lpPause=false,lpV=1;
+try{const v=+localStorage.getItem('despejes-vel');if(v)lpV=v}catch(e){}
+const spdB=qa('.spd button');
+const spdUI=()=>spdB.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===lpV)));spdUI();
+spdB.forEach(b=>b.addEventListener('click',()=>{lpV=+b.dataset.v;spdUI();try{localStorage.setItem('despejes-vel',lpV)}catch(e){}}));
 function lpNote(h,a){LN.innerHTML=h;if(a&&!reduce)LN.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})}
 function lpReset(){LS.set(0,false);BF.build(BFA);BF.set(-1,false);lpNote('',false);lpI=0}
 function lpStep(){
   clearTimeout(lpT);if(si!==LI||lpPause)return;
-  if(lpI>=TL.length){lpReset();lpT=setTimeout(lpStep,1500);return}
+  if(lpI>=TL.length){lpReset();lpT=setTimeout(lpStep,1500*lpV);return}
   const it=TL[lpI++];
   if(it.bf)BF.build(it.bf);
   if('e' in it)LS.set(it.e,true);
   if('k' in it)BF.set(it.k,true);
-  lpNote(it.n,true);lpT=setTimeout(lpStep,it.t);
+  lpNote(it.n,true);lpT=setTimeout(lpStep,it.t*lpV);
 }
 function lpFit(){
   const sl=slides[LI];if(!sl.classList.contains('on'))return;
   LN.style.minHeight='';let mx=0;const k=LN.innerHTML;
   for(const it of TL){LN.innerHTML=it.n;mx=Math.max(mx,LN.offsetHeight)}LN.innerHTML=k;LN.style.minHeight=mx+'px';
-  fitStk(q('#lx'),sl);BF.redraw();
+  fitStk(q('#lx'),sl);BF.fit(BFB);BF.redraw();
 }
 function lpStart(){lpPause=false;LP.textContent='Pausar';lpReset();lpFit();lpT=setTimeout(lpStep,700)}
 function lpStop(){clearTimeout(lpT)}
